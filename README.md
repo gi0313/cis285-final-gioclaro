@@ -1,5 +1,21 @@
 # CIS 285 Final Project Starter (Spliit)
 
+## CIS 285 Final Project
+
+- **Author:** Giovanni <Last Name>
+- **Feature:** F1 — Close a group (adds a Close/Reopen group toggle, displays a "Closed" banner while closed, and rejects creating, editing, or deleting expenses on the server while a group is closed).
+- **Feature Plan:** [docs/final/feature-plan.md](./docs/final/feature-plan.md)
+- **Pull Request:** [PR #1 — Implement F1: Close a group](https://github.com/gi0313/cis285-final-gioclaro/pull/1)
+
+### How to Try It
+1. Create a Codespace on the `main` branch and wait for setup to finish.
+2. Run `npm run seed:demo` in the terminal to populate the demo group *(omit this step if your Codespace seeds it automatically)*.
+3. Open port `3000` from the **Ports** tab and visit `/groups/final-demo`.
+4. Observe the **Closed** banner on the demo group, click **Reopen group** to add an expense, then click **Close group** again and verify that expense mutations are rejected.
+
+### Credits
+Built on top of the open-source [Spliit](https://github.com/spliit-app/spliit) project. See [LICENSE](./LICENSE) for the original license.
+
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.
 
 ## Students: getting started

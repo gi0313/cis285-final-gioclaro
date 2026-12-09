@@ -1,0 +1,52 @@
+@startuml
+title Close a group and reject expense creation while closed
+
+autonumber
+actor User
+participant "Group UI\nGroupHeader / group layout" as UI
+participant "tRPC React client" as Client
+participant "Next.js /api/trpc" as API
+participant "groups.setClosed procedure\nZod groupClosedSchema" as SetClosed
+participant "src/lib/api.ts" as Shared
+participant "createGroupExpenseProcedure" as CreateExpense
+participant "ensureGroupOpen" as Guard
+participant "Prisma client" as Prisma
+database PostgreSQL as DB
+
+== 1. Close a group ==
+User -> UI : Click "Close group"
+UI -> Client : groups.setClosed.mutate({groupId, isClosed: true})
+Client -> API : POST /api/trpc/groups.setClosed
+API -> SetClosed : Dispatch mutation
+SetClosed -> SetClosed : Validate groupId and isClosed with Zod
+SetClosed -> Shared : setGroupClosed(groupId, true)
+Shared -> Prisma : group.update({isClosed: true})
+Prisma -> DB : UPDATE Group SET isClosed = true
+DB --> Prisma : Updated group
+Prisma --> Shared : Group with isClosed = true
+Shared --> SetClosed : Updated group
+SetClosed --> API : Success
+API --> Client : Mutation response
+Client --> UI : Invalidate groups.get and refresh
+UI --> User : Show "Closed" banner and "Reopen group"
+
+== 2. Attempt to add an expense to the closed group ==
+User -> UI : Submit expense form
+UI -> Client : groups.expenses.create.mutate(input)
+Client -> API : POST /api/trpc/groups.expenses.create
+API -> CreateExpense : Dispatch mutation
+CreateExpense -> CreateExpense : Validate input and expenseFormSchema with Zod
+CreateExpense -> Guard : ensureGroupOpen(groupId)
+Guard -> Shared : getGroup(groupId)
+Shared -> Prisma : group.findUnique({include: participants})
+Prisma -> DB : SELECT Group, including isClosed
+DB --> Prisma : Group with isClosed = true
+Prisma --> Shared : Group with isClosed = true
+Shared --> Guard : Group
+Guard -> CreateExpense : Throw TRPCError(FORBIDDEN)
+CreateExpense --> API : Reject; do not call createExpense
+API --> Client : FORBIDDEN error
+Client --> UI : Mutation fails
+UI --> User : Show rejection; no expense or activity is written
+
+@enduml

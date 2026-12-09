@@ -1,4 +1,4 @@
-import { getGroupExpenses, updateExpense } from './api'
+import { getGroupExpenses, setGroupClosed, updateExpense } from './api'
 import { prisma } from './prisma'
 import { ExpenseFormValues } from './schemas'
 
@@ -7,7 +7,7 @@ jest.mock('./prisma', () => ({
     $transaction: jest.fn(),
     activity: { create: jest.fn() },
     expense: { findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn() },
-    group: { findUnique: jest.fn() },
+    group: { findUnique: jest.fn(), update: jest.fn() },
     recurringExpenseLink: { findMany: jest.fn() },
   },
 }))
@@ -16,6 +16,26 @@ let mockIdCount = 0
 jest.mock('./random', () => ({
   randomId: () => `random-id-${++mockIdCount}`,
 }))
+
+describe('setGroupClosed', () => {
+  beforeEach(() => jest.clearAllMocks())
+
+  it.each([true, false])(
+    'persists isClosed=%s for the requested group',
+    async (isClosed) => {
+      const updatedGroup = { id: 'group-1', isClosed }
+      jest.mocked(prisma.group.update).mockResolvedValue(updatedGroup as never)
+
+      await expect(setGroupClosed('group-1', isClosed)).resolves.toEqual(
+        updatedGroup,
+      )
+      expect(prisma.group.update).toHaveBeenCalledWith({
+        where: { id: 'group-1' },
+        data: { isClosed },
+      })
+    },
+  )
+})
 
 describe('getGroupExpenses', () => {
   it('copies the documents of a recurring expense to the next occurrence instead of moving them', async () => {

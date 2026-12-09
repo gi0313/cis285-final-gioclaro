@@ -181,6 +181,14 @@
       "description": "It may already have been restored, or its deletion date has passed. Reload the page to see its current state."
     }
   },
+  "GroupStatus": {
+    "close": "Close group",
+    "reopen": "Reopen group",
+    "bannerTitle": "Closed",
+    "bannerDescription": "Expenses cannot be created, edited, or deleted while this group is closed.",
+    "updateErrorTitle": "Could not update group status",
+    "updateErrorDescription": "Please try again."
+  },
   "ExpenseForm": {
     "Income": {
       "create": "Create income",

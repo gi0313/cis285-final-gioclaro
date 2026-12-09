@@ -403,6 +403,13 @@ export async function getGroup(groupId: string) {
   })
 }
 
+export async function setGroupClosed(groupId: string, isClosed: boolean) {
+  return prisma.group.update({
+    where: { id: groupId },
+    data: { isClosed },
+  })
+}
+
 export async function getCategories() {
   return prisma.category.findMany()
 }

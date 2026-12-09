@@ -1,0 +1,54 @@
+@startuml
+title Spliit application component architecture
+
+left to right direction
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "User" as user
+component "Browser" as browser
+
+package "Next.js application" {
+  component "App Router pages and route handlers\nsrc/app/" as app
+  component "React UI components\nsrc/components/ and app UI" as ui
+}
+
+component "tRPC React client/provider\nsrc/trpc/client.tsx" as trpcClient
+
+package "tRPC API layer" {
+  component "Next.js API route adapter\n/api/trpc" as endpoint
+  component "App router and procedures\nsrc/trpc/routers/" as procedures
+}
+
+package "Shared logic\nsrc/lib/" {
+  component "Data-access and domain functions\napi.ts" as api
+  component "Shared utilities and business rules\nbalances, shares, recurrence,\nschemas, currency, analytics" as shared
+  component "Prisma client\nprisma.ts" as prismaClient
+}
+
+component "Prisma schema\nprisma/schema.prisma" as schema
+database "PostgreSQL\nGroup, Participant, Category, Expense,\nExpenseDocument, ExpensePaidFor,\nRecurringExpenseLink, Activity" as postgres
+
+user --> browser : uses
+browser --> app : page requests
+app --> browser : HTML / React Server Components
+app --> ui : renders
+
+ui --> trpcClient : queries and mutations
+trpcClient --> endpoint : HTTP /api/trpc
+endpoint --> procedures : dispatches
+
+app --> api : server-side data access
+app --> prismaClient : export route queries
+app --> shared : shared helpers
+ui --> shared : client-safe helpers
+procedures --> api : domain and data operations
+procedures --> shared : validation and calculations
+api --> shared : reuses domain logic
+api --> prismaClient : database operations
+
+schema ..> prismaClient : generates typed client
+prismaClient --> postgres : SQL queries and mutations
+
+@enduml

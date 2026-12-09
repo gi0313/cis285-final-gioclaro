@@ -1,6 +1,7 @@
 import { updateExpense } from '@/lib/api'
 import { expenseFormSchema } from '@/lib/schemas'
 import { baseProcedure } from '@/trpc/init'
+import { ensureGroupOpen } from '@/trpc/routers/groups/ensure-group-open'
 import { z } from 'zod'
 
 export const updateGroupExpenseProcedure = baseProcedure
@@ -16,6 +17,7 @@ export const updateGroupExpenseProcedure = baseProcedure
     async ({
       input: { expenseId, groupId, expenseFormValues, participantId },
     }) => {
+      await ensureGroupOpen(groupId)
       const expense = await updateExpense(
         groupId,
         expenseId,

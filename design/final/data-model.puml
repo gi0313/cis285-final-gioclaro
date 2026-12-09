@@ -11,6 +11,7 @@ class Group <<model>> {
   +information: String?
   +currency: String
   +currencyCode: String?
+  +isClosed: Boolean
   +createdAt: DateTime
   +deleteAt: DateTime?
 }

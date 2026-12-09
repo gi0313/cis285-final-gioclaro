@@ -40,3 +40,29 @@ Write `docs/final/feature-plan.md` (roughly 2–3 pages of clear, concise techni
 Also create `design/final/sequence.puml` as a valid PlantUML sequence diagram showing the flow (`UI -> tRPC -> Prisma`) for:
 1. Closing a group.
 2. Attempting to add an expense to a closed group and having the server reject it.
+
+Prompt for step 3 AI agent implementation:
+You are working in a GitHub Codespace on my copy of Spliit (Next.js, TypeScript,
+tRPC, Prisma, PostgreSQL), on the current branch feature/YOUR_UNIQNAME-final.
+Do not create branches. Do not commit or push.
+
+Read docs/final/feature-plan.md, then inspect the files it lists.
+Implement the feature (F1: Close a group) exactly as planned:
+- Follow existing patterns: tRPC procedures in src/trpc/routers, zod validation,
+  shadcn/ui components, UI text in messages/en-US.json.
+- Update prisma/schema.prisma and create the migration yourself using the
+  migration name from docs/final/feature-plan.md (npx prisma migrate dev --name <name>).
+  Never edit old migrations.
+- Validate input and enforce the closed-group check on the server. Do not modify .devcontainer/.
+- Write at least 3 Jest unit tests (*.test.ts next to the code) for the new
+  logic, run them, and make them pass.
+- Add an idempotent script "seed:demo" in package.json that creates a demo group
+  with id "final-demo", 3 participants, and a few expenses, with the group set
+  to closed so the "Closed" banner and reopen flow are immediately visible.
+
+Then run npm test and npm run check-types, fix any problems you caused, and
+report what you changed and the test results. Do not claim a test passed unless
+you ran it.
+
+Finally, add a "Test results" table (requirement, test, pass/fail) to
+docs/final/feature-plan.md, and list the files I need to commit.

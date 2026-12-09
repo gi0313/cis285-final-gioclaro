@@ -5,6 +5,11 @@ import * as z from 'zod'
 export const GROUP_INFORMATION_MAX = 10_000
 export const EXPENSE_NOTES_MAX = 5_000
 
+export const groupClosedSchema = z.object({
+  groupId: z.string().min(1),
+  isClosed: z.boolean(),
+})
+
 export const groupFormSchema = z
   .object({
     name: z.string().min(2, 'min2').max(50, 'max50'),

@@ -2,7 +2,7 @@
 
 ## CIS 285 Final Project
 
-- **Author:** Giovanni <Last Name>
+- **Author:** Giovanni Claro
 - **Feature:** F1 — Close a group (adds a Close/Reopen group toggle, displays a "Closed" banner while closed, and rejects creating, editing, or deleting expenses on the server while a group is closed).
 - **Feature Plan:** [docs/final/feature-plan.md](./docs/final/feature-plan.md)
 - **Pull Request:** [PR #1 — Implement F1: Close a group](https://github.com/gi0313/cis285-final-gioclaro/pull/1)
